@@ -18,8 +18,8 @@
 int main(int argc, char** argv) {
     stbi_set_flip_vertically_on_load(true);
 
-    int32_t   resX = 512;
-    int32_t   resY = 512;
+    int32_t   resX = 1280;
+    int32_t   resY = 720;
     int32_t   posX = 512;
     int32_t   posY = 512;
     int32_t fbResX = 320;
@@ -148,7 +148,7 @@ int main(int argc, char** argv) {
     double        previousTime = currentTime;
     double timeStepAccumulator = 0.0;
     double     timeStepCounter = 0.0;
-    double            timeStep = 1.0/60.0;
+    double            timeStep = 1.0/30.0;
     while(window->active) {
 
         currentTime = (double)clock() / CLOCKS_PER_SEC;
