@@ -37,8 +37,8 @@ int main(int argc, char** argv) {
     HINSTANCE instance = (HINSTANCE)GetModuleHandle(NULL);
 
     config_t config = {
-        { 512, 512 }, 
-        { 512, 512 }, 
+        { resX, resY }, 
+        { posX, posY }, 
 
         true 
     };
