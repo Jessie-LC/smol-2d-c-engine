@@ -1,6 +1,7 @@
 #include <stdio.h>
 #include <stdint.h>
 #include <string.h>
+#include <time.h>
 
 #include "./opengl/window.h"
 #include "./opengl/shader.h"
@@ -134,12 +135,36 @@ int main(int argc, char** argv) {
     glDisable(GL_DEPTH_TEST);
 
     // SoftGL
-    sglrstate_t*  state = InitializeSoftGL(resolution[0], resolution[1]);
-    uint32_t skyTexture = CreateTextureFromPath(state, "./assets/textures/sky-low-res-doodle.png");
-    uint32_t  skySprite = CreateSprite(state, resolution[0]/2, resolution[1]/2, 1280, 180, skyTexture, state->backgroundID);
+    sglrstate_t*     state = InitializeSoftGL(resolution[0], resolution[1]);
+    uint32_t    skyTexture = CreateTextureFromPath(state, "./assets/textures/sky-low-res-doodle.png");
+    uint32_t planetTexture = CreateTextureFromPath(state, "./assets/textures/planet.png");
+    uint32_t     skySprite = CreateSprite(state, resolution[0]/2, resolution[1]/2, 1280, 180, skyTexture, state->backgroundID);
+    uint32_t  planetSprite = CreateSprite(state, resolution[0]/2, resolution[1]/2, 16, 16, planetTexture, state->playspaceID);
 
+    // Loop variables
+    double         currentTime = (double)clock() / CLOCKS_PER_SEC;
+    double   previousFrameTime = currentTime;
+    double    previousTickTime = currentTime;
+    double        previousTime = currentTime;
+    double timeStepAccumulator = 0.0;
+    double     timeStepCounter = 0.0;
+    double            timeStep = 1.0/60.0;
     while(window->active) {
-        {
+
+        currentTime = (double)clock() / CLOCKS_PER_SEC;
+        double updateTime = currentTime - previousTime;
+        previousTime = currentTime;
+
+        timeStepAccumulator += updateTime;
+        while (timeStepAccumulator >= timeStep) {
+            timeStepCounter += timeStep;
+
+            timeStepAccumulator -= timeStep;
+        }
+
+        if ((currentTime - previousFrameTime) >= (1.0/1.7e308)) {
+            previousFrameTime = currentTime;
+
             glClearColor(0.1f, 0.1f, 1.0f, 1.0f);
             glClear(GL_COLOR_BUFFER_BIT);
 
