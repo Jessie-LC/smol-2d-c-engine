@@ -1,6 +1,7 @@
 #version 460 core
 
 out vec3 finalColor;
+layout(pixel_center_integer) in vec4 gl_FragCoord;
 
 uniform usampler2D ForegroundTexture;
 uniform usampler2D PlayspaceTexture;
@@ -12,7 +13,7 @@ uniform ivec2  FrameResolution;
 in vec2 textureCoordinate;
 
 void main() {
-	vec2 uv = (gl_FragCoord.xy + (1.0 / vec2(FrameResolution))) / vec2(FrameResolution);
+	vec2 uv = gl_FragCoord.xy / vec2(FrameResolution);
 	uv = uv * 2.0 - 1.0;
 	uv.x *= float(FrameResolution.x) / float(FrameResolution.y);
 	uv.x *= float(RenderResolution.y) / float(RenderResolution.x);

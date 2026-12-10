@@ -158,6 +158,7 @@ void DrawSprite(sglrstate_t* state, uint32_t spriteID) {
         if (y < 0) {
             continue;
         }
+
         for(int32_t x = startX; x < endX; ++x) {
             if (x >= destTexture.width) {
                 continue;
@@ -165,6 +166,7 @@ void DrawSprite(sglrstate_t* state, uint32_t spriteID) {
             if (x < 0) {
                 continue;
             }
+
             int coord[2] = {
                 (x-sprite.posX)+sprite.width/2u, 
                 (y-sprite.posY)+sprite.height/2u 
