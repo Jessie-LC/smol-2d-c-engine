@@ -15,4 +15,7 @@ static constexpr uint32_t  SOFTGL_NULL_SPRITE_ID = 0xFFFFFFFFu;
 static constexpr uint32_t  SOFTGL_INITIAL_SPRITE_CAPACITY = 256u;
 static constexpr uint32_t SOFTGL_INITIAL_TEXTURE_CAPACITY = 32u;
 
+static constexpr uint32_t  SOFTGL_MAXIMUM_SPRITE_CAPACITY = 4096u;
+static constexpr uint32_t SOFTGL_MAXIMUM_TEXTURE_CAPACITY = 512u;
+
 #endif

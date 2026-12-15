@@ -79,6 +79,10 @@ uint32_t CreateTextureFromPath(sglrstate_t* state, const char* path) {
     texture.height     = height;
     texture.components = components;
 
+    if (state->textureCount >= SOFTGL_MAXIMUM_TEXTURE_CAPACITY) {
+        return SOFTGL_NULL_TEXTURE_ID;
+    }
+
     uint32_t id = 0u;
     // Check if there are more InvIndices available than there are textures
     if (state->textureInvIdCount > state->textureCount) {

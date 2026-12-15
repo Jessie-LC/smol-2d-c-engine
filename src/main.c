@@ -44,7 +44,7 @@ int main(int argc, char** argv) {
     };
 
     // OpenGL
-    glwindow_t* window = CreateWindowGL(L"C OpenGL", instance, config);
+    glwindow_t* window = CreateWindowGL(L"S2DE", instance, config);
 
     glshader_t*   outVertex = CreateShader("./assets/shaders/vert.vsh", "output-vertex", GL_VERTEX_SHADER);
     glshader_t* outFragment = CreateShader("./assets/shaders/draw.fsh", "output-fragment", GL_FRAGMENT_SHADER);
@@ -135,11 +135,9 @@ int main(int argc, char** argv) {
     glDisable(GL_DEPTH_TEST);
 
     // SoftGL
-    sglrstate_t*     state = InitializeSoftGL(resolution[0], resolution[1]);
-    uint32_t    skyTexture = CreateTextureFromPath(state, "./assets/textures/sky-low-res-doodle.png");
-    uint32_t planetTexture = CreateTextureFromPath(state, "./assets/textures/planet.png");
-    uint32_t     skySprite = CreateSprite(state, resolution[0]/2, resolution[1]/2, 1280, 180, skyTexture, state->backgroundID);
-    uint32_t  planetSprite = CreateSprite(state, resolution[0]/2, resolution[1]/2, 16, 16, planetTexture, state->playspaceID);
+    sglrstate_t*  state = InitializeSoftGL(resolution[0], resolution[1]);
+    uint32_t skyTexture = CreateTextureFromPath(state, "./assets/textures/sky-low-res-doodle.png");
+    uint32_t  skySprite = CreateSprite(state, resolution[0]/2, resolution[1]/2, 1280, 180, skyTexture, state->backgroundID);
 
     // Loop variables
     double         currentTime = (double)clock() / CLOCKS_PER_SEC;
@@ -150,7 +148,6 @@ int main(int argc, char** argv) {
     double     timeStepCounter = 0.0;
     double            timeStep = 1.0/30.0;
     while(window->active) {
-
         currentTime = (double)clock() / CLOCKS_PER_SEC;
         double updateTime = currentTime - previousTime;
         previousTime = currentTime;

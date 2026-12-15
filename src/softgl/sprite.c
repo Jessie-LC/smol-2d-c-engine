@@ -51,6 +51,10 @@ uint32_t CreateSprite(sglrstate_t* state, int32_t posX, int32_t posY, int32_t wi
     sprite.texture = texture;
     sprite.layer   = layer;
 
+    if (state->spriteCount >= SOFTGL_MAXIMUM_SPRITE_CAPACITY) {
+        return SOFTGL_NULL_SPRITE_ID;
+    }
+
     uint32_t id = 0u;
     // Check if there are more InvIndices available than sprites
     if (state->spriteInvIdCount > state->spriteCount) {
