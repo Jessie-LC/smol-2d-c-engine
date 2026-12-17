@@ -25,13 +25,6 @@ int main(int argc, char** argv) {
     int32_t fbResX = 320;
     int32_t fbResY = 180;
 
-    if (argc >= 2) resX   = atoi(argv[1]);
-    if (argc >= 3) resY   = atoi(argv[2]);
-    if (argc >= 4) posX   = atoi(argv[3]);
-    if (argc >= 5) posY   = atoi(argv[4]);
-    if (argc >= 6) fbResX = atoi(argv[5]);
-    if (argc >= 7) fbResY = atoi(argv[6]);
-
     int32_t resolution[2] = { fbResX, fbResY };
 
     HINSTANCE instance = (HINSTANCE)GetModuleHandle(NULL);

@@ -164,7 +164,7 @@ static glwindow_t* CreateWindowGL(
     window->name        = name;
     window->cfg         = config;
     window->active      = false;
-    window->style       = WS_CAPTION | WS_SYSMENU | WS_CLIPSIBLINGS | WS_CLIPCHILDREN | WS_OVERLAPPEDWINDOW;
+    window->style       = WS_CAPTION | WS_SYSMENU | WS_OVERLAPPED | WS_CLIPSIBLINGS | WS_CLIPCHILDREN;
     window->windowClass = MAKEINTATOM(RegisterClassGL(instance));
 
     HWND fakeWnd = CreateWindowEx(
