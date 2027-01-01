@@ -15,6 +15,40 @@
 #define STB_IMAGE_IMPLEMENTATION
 #include "stb_image.h"
 
+typedef struct Transform {
+    float positionX;
+    float positionY;
+
+    float velocityX;
+    float velocityY;
+
+    float accelerationX;
+    float accelerationY;
+} transform_t;
+
+typedef struct Statistics {
+    int32_t health;
+    int32_t stamina;
+
+    int32_t maxHealth;
+    int32_t maxStamina;
+} statistics_t;
+
+typedef struct Entity {
+    uint32_t  transformID; // Transform ID, used by everything
+    uint32_t      statsID; // Statistics ID, used by NPCs, enemies, and players
+    uint32_t      stateID; // AI State Machine ID, not used by player
+    uint32_t controllerID; // Player Controller ID, not used by non-player entities
+
+    uint32_t spriteID; // Sprite ID, used by anything that needs rendered
+} entity_t;
+
+typedef struct EntitySystem {
+} entitysystem_t;
+
+typedef struct GameState {
+} gamestate_t;
+
 int main(int argc, char** argv) {
     stbi_set_flip_vertically_on_load(true);
 
