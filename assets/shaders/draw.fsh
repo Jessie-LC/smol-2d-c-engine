@@ -26,10 +26,10 @@ void main() {
     vec4  playspace = vec4(texelFetch(PlayspaceTexture, ivec2(uv * vec2(RenderResolution) - (1.0 / vec2(FrameResolution))), 0)) / 255.0;
     vec4 background = vec4(texelFetch(BackgroundTexture, ivec2(uv * vec2(RenderResolution) - (1.0 / vec2(FrameResolution))), 0)) / 255.0;
 	vec3 combined = background.rgb;
-	if (playspace.a > (2.0/255.0)) {
+	if (playspace.a > (1.0/255.0)) {
 		combined = mix(combined, playspace.rgb, playspace.a);
 	}
-	if (foreground.a > (2.0/255.0)) {
+	if (foreground.a > (1.0/255.0)) {
 		combined = mix(combined, foreground.rgb, foreground.a);
 	}
 	finalColor = combined;

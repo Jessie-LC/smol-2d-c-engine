@@ -18,7 +18,7 @@ include_directories(
 )
 
 if(CMAKE_BUILD_TYPE STREQUAL "Release")
-    target_compile_options(S2DCE PRIVATE -mavx2 -mfma -O3 -fno-fast-math)
+    target_compile_options(S2DCE PRIVATE -O3 -mavx2 -mfma -fno-fast-math -march=x86-64-v3)
     target_link_libraries(
         S2DCE PUBLIC
         kernel32.lib
@@ -27,7 +27,7 @@ if(CMAKE_BUILD_TYPE STREQUAL "Release")
         opengl32.lib
     )
 else()
-    target_compile_options(S2DCE PRIVATE -mavx2 -mfma)
+    target_compile_options(S2DCE PRIVATE -O3 -g -mavx2 -mfma -march=x86-64-v3)
     target_link_libraries(
         S2DCE PUBLIC
         kernel32.lib
