@@ -46,9 +46,6 @@ typedef struct Entity {
 typedef struct EntitySystem {
 } entitysystem_t;
 
-typedef struct GameState {
-} gamestate_t;
-
 int main(int argc, char** argv) {
     stbi_set_flip_vertically_on_load(true);
 
